@@ -1,0 +1,46 @@
+[package]
+name = "promptify"
+version = "0.1.0"
+edition = "2021"
+authors = ["TermineitorCypher"]
+description = "A high-performance CLI tool for managing, versioning and executing LLM prompts"
+license = "MIT"
+keywords = ["cli", "llm", "prompt", "ai", "automation"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4.4", features = ["derive", "cargo"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_yaml = "0.9"
+tokio = { version = "1.35", features = ["full"] }
+reqwest = { version = "0.11", features = ["json"] }
+toml = "0.8"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.11"
+colored = "2.1"
+dialoguer = "0.11"
+dirs = "5.0"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1.10"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.8"
+
+[[bin]]
+name = "promptify"
+path = "src/main.rs"
+
+[lib]
+name = "promptify"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
